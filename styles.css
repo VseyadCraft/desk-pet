@@ -1,0 +1,337 @@
+:root {
+  --chrome-top: #f3f3f3;
+  --chrome-bottom: #e2e2e2;
+  --chrome-border: rgba(0, 0, 0, 0.13);
+  --text-main: #262626;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #ececec;
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.app-window {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: #ececec;
+}
+
+/* ===== Crisp 3-Column macOS Titlebar ===== */
+.titlebar {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 6px;
+  flex: 0 0 auto;
+  height: calc(34px + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 10px 0;
+  background: linear-gradient(180deg, var(--chrome-top) 0%, #e6e6e6 100%);
+  border-bottom: 1px solid var(--chrome-border);
+  z-index: 5;
+}
+
+.traffic-lights {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: 7px;
+  padding-left: 2px;
+}
+
+.tl {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0.5px solid rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.12s ease;
+}
+
+.tl:active {
+  transform: scale(0.9);
+  filter: brightness(0.88);
+}
+
+.tl-red { background: #ff5f57; }
+.tl-yellow { background: #febc2e; }
+.tl-green { background: #28c840; }
+
+.titlebar-title {
+  justify-self: center;
+  text-align: center;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #262626;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  pointer-events: none;
+}
+
+.titlebar-actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 4px;
+}
+
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.05);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.12s ease;
+}
+
+.tb-btn:active {
+  transform: scale(0.92);
+}
+
+.tb-btn.is-on {
+  background: rgba(255, 110, 155, 0.16);
+}
+
+/* ===== Room Stage Canvas + Status HUD ===== */
+.stage-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  background: #f6e7dc;
+}
+
+#pet-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.status-hud {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 4;
+}
+
+.app-window.hide-hud .status-hud {
+  opacity: 0;
+}
+
+.hud-pills {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 6px rgba(45, 28, 18, 0.12), inset 0 0 0 0.5px rgba(255, 255, 255, 0.9);
+}
+
+.stat-ico {
+  font-size: 11px;
+  line-height: 1;
+}
+
+.stat-bar {
+  width: 34px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.stat-fill {
+  height: 100%;
+  width: 80%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.fill-hunger { background: linear-gradient(90deg, #ff7a59, #ff4d6d); }
+.fill-happy { background: linear-gradient(90deg, #ff66a8, #ff2e86); }
+.fill-energy { background: linear-gradient(90deg, #ffd43b, #ff9f1c); }
+
+.mood-chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #483834;
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(45, 28, 18, 0.1);
+}
+
+/* ===== Bottom Care Toolbar ===== */
+.toolbar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 6px 10px max(7px, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #ececec 0%, #dedede 100%);
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  z-index: 5;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 7px;
+  border: 0.5px solid rgba(0, 0, 0, 0.18);
+  background: linear-gradient(180deg, #ffffff 0%, #f1f1f3 100%);
+  color: #242426;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.12s ease, color 0.12s ease;
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+  background: #e4e4e7;
+}
+
+.action-btn.is-active {
+  background: linear-gradient(180deg, #5d6af6 0%, #3d4ae2 100%);
+  border-color: rgba(35, 45, 165, 0.5);
+  color: #ffffff;
+}
+
+.act-ico {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.act-lbl {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ===== Small Floating iPad Window Rules ===== */
+@media (max-width: 440px) {
+  .titlebar {
+    height: calc(30px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) 7px 0;
+  }
+
+  .traffic-lights {
+    gap: 5px;
+  }
+
+  .tl {
+    width: 10px;
+    height: 10px;
+  }
+
+  .titlebar-title {
+    font-size: 12px;
+  }
+
+  .tb-btn {
+    width: 21px;
+    height: 19px;
+    font-size: 12px;
+  }
+
+  .toolbar {
+    gap: 5px;
+    padding: 5px 7px max(5px, env(safe-area-inset-bottom));
+  }
+
+  .action-btn {
+    height: 29px;
+    gap: 3px;
+    font-size: 11px;
+  }
+
+  .stat-bar {
+    width: 26px;
+  }
+}
+
+@media (max-width: 350px) {
+  .traffic-lights {
+    gap: 4px;
+  }
+
+  .tl {
+    width: 9px;
+    height: 9px;
+  }
+
+  .titlebar-title {
+    font-size: 11.5px;
+  }
+
+  .act-lbl {
+    display: none;
+  }
+
+  .act-ico {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,6 @@
+.DS_Store
+*.bak
+.env
+node_modules/
+__pycache__/
+venv/

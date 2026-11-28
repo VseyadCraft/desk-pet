@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Mochi Pet" />
+  <meta name="theme-color" content="#ececec" />
+  <title>Mochi Pet</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-window">
+    <header class="titlebar" aria-label="Заголовок окна">
+      <div class="traffic-lights" role="group" aria-label="Управление окном">
+        <button id="tl-close" class="tl tl-red" type="button" title="Сбросить действие" aria-label="Сбросить"></button>
+        <button id="tl-min" class="tl tl-yellow" type="button" title="Скрыть или показать панель статуса" aria-label="Компактный вид"></button>
+        <button id="tl-zoom" class="tl tl-green" type="button" title="На весь экран" aria-label="На весь экран"></button>
+      </div>
+
+      <div id="titlebar-title" class="titlebar-title">Mochi Pet</div>
+
+      <div class="titlebar-actions">
+        <button id="btn-species" class="tb-btn" type="button" title="Сменить питомца" aria-label="Сменить питомца">🐱</button>
+        <button id="btn-sound" class="tb-btn is-on" type="button" title="Звуки питомца" aria-label="Звук">🔊</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="pet-canvas"></canvas>
+
+      <div id="status-hud" class="status-hud" aria-label="Состояние питомца">
+        <div class="hud-pills">
+          <div class="stat-pill" title="Сытость">
+            <span class="stat-ico" aria-hidden="true">🍓</span>
+            <div class="stat-bar"><div id="bar-hunger" class="stat-fill fill-hunger"></div></div>
+          </div>
+          <div class="stat-pill" title="Счастье">
+            <span class="stat-ico" aria-hidden="true">💖</span>
+            <div class="stat-bar"><div id="bar-happy" class="stat-fill fill-happy"></div></div>
+          </div>
+          <div class="stat-pill" title="Энергия">
+            <span class="stat-ico" aria-hidden="true">⚡</span>
+            <div class="stat-bar"><div id="bar-energy" class="stat-fill fill-energy"></div></div>
+          </div>
+        </div>
+        <div id="mood-chip" class="mood-chip">Моти · Радуется</div>
+      </div>
+    </main>
+
+    <footer class="toolbar" aria-label="Уход за питомцем">
+      <button id="act-feed" class="action-btn" type="button">
+        <span class="act-ico" aria-hidden="true">🍓</span>
+        <span class="act-lbl">Покормить</span>
+      </button>
+      <button id="act-play" class="action-btn" type="button">
+        <span class="act-ico" aria-hidden="true">🧶</span>
+        <span class="act-lbl">Играть</span>
+      </button>
+      <button id="act-wash" class="action-btn" type="button">
+        <span class="act-ico" aria-hidden="true">🫧</span>
+        <span class="act-lbl">Помыть</span>
+      </button>
+      <button id="act-sleep" class="action-btn" type="button">
+        <span class="act-ico" aria-hidden="true">🌙</span>
+        <span class="act-lbl">Спать</span>
+      </button>
+    </footer>
+  </div>
+
+  <script type="module" src="./js/pet.js"></script>
+</body>
+</html>
